@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dentalharmony.gr/sitemap.xml
+
