@@ -38,13 +38,6 @@ const ICONS = {
     `<path d="M27.5 4.6C20.6 4.6 15 9.7 14.1 16.4c-.4 3.2-1.2 5-3 7.8-1.2 1.9-2.2 3.2-1.8 4.3.4 1 1.8 1.4 3 1.6.8.1 1.1.5 1 1.3-.2 1.4-.4 2.5.4 3.2.8.7 2.3.6 3.4.4.8-.1 1.1.2 1.1 1 0 2.9.8 5.8 3.4 8.1"/>
      <path d="M13.3 30.1c1.3.5 2.6.5 3.9 0"/>`
   ),
-  // Χαμογελαστό πρόσωπο — ολιστική αντιμετώπιση
-  smile: svg(
-    "0 0 40 40",
-    `<circle cx="20" cy="20" r="15.5"/>
-     <path d="M12.6 17.4c.9-1.8 3.2-1.8 4.1 0M23.3 17.4c.9-1.8 3.2-1.8 4.1 0"/>
-     <path d="M13.2 23.6c1.6 2.7 4.1 4.1 6.8 4.1s5.2-1.4 6.8-4.1"/>`
-  ),
   // Δείκτης τοποθεσίας
   pin: `<svg class="ico-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.2a7 7 0 0 0-7 7c0 5 7 12.6 7 12.6s7-7.6 7-12.6a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></svg>`,
   // Βέλος κύλισης
@@ -330,7 +323,7 @@ function pageHome() {
         <ul class="hero-pillars reveal">
           <li>${ICONS.tooth}<span>Οδοντιατρική</span></li>
           <li>${ICONS.face}<span>Αισθητική Ιατρική</span></li>
-          <li>${ICONS.smile}<span>Ολιστική Αντιμετώπιση</span></li>
+          <li><img class="ico ico-mark" src="${r("assets/icon-harmony.png")}" alt="" width="226" height="230" aria-hidden="true" /><span>Ολιστική Αντιμετώπιση</span></li>
         </ul>
         <p class="hero-lead reveal">Συνδυάζουμε την επιστημονική τεκμηρίωση με την αισθητική προσέγγιση — για ένα <em>χαμόγελο</em> υγιές, λειτουργικό και <em>αρμονικό</em>.</p>
         <div class="hero-actions reveal">
