@@ -22,6 +22,35 @@ const abs = (p) => `${BASE}/${p}`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const attr = (s) => esc(s).replace(/"/g, "&quot;");
 
+// ---- inline line-art icons (hero pillars & misc) ---------------------
+const svg = (vb, body) =>
+  `<svg class="ico" viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
+
+const ICONS = {
+  // Γομφίος — οδοντιατρική
+  tooth: svg(
+    "0 0 38 44",
+    `<path d="M19 7c-3.4 0-5.3-3.5-9.2-3.5C5.3 3.5 2.5 7.4 2.5 12.4c0 4.7 1.7 7.5 2.6 11 .8 3.5 1 7.5 1.7 11.2.5 2.7 1.2 4.4 2.8 4.4 1.8 0 2.5-2 3-5 .6-3.4.9-8 6.4-8s5.8 4.6 6.4 8c.5 3 1.2 5 3 5 1.6 0 2.3-1.7 2.8-4.4.7-3.7.9-7.7 1.7-11.2.9-3.5 2.6-6.3 2.6-11 0-5-2.8-8.9-7.3-8.9C24.3 3.5 22.4 7 19 7Z"/>`
+  ),
+  // Προφίλ προσώπου — αισθητική ιατρική
+  face: svg(
+    "0 0 38 44",
+    `<path d="M27.5 4.6C20.6 4.6 15 9.7 14.1 16.4c-.4 3.2-1.2 5-3 7.8-1.2 1.9-2.2 3.2-1.8 4.3.4 1 1.8 1.4 3 1.6.8.1 1.1.5 1 1.3-.2 1.4-.4 2.5.4 3.2.8.7 2.3.6 3.4.4.8-.1 1.1.2 1.1 1 0 2.9.8 5.8 3.4 8.1"/>
+     <path d="M13.3 30.1c1.3.5 2.6.5 3.9 0"/>`
+  ),
+  // Χαμογελαστό πρόσωπο — ολιστική αντιμετώπιση
+  smile: svg(
+    "0 0 40 40",
+    `<circle cx="20" cy="20" r="15.5"/>
+     <path d="M12.6 17.4c.9-1.8 3.2-1.8 4.1 0M23.3 17.4c.9-1.8 3.2-1.8 4.1 0"/>
+     <path d="M13.2 23.6c1.6 2.7 4.1 4.1 6.8 4.1s5.2-1.4 6.8-4.1"/>`
+  ),
+  // Δείκτης τοποθεσίας
+  pin: `<svg class="ico-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.2a7 7 0 0 0-7 7c0 5 7 12.6 7 12.6s7-7.6 7-12.6a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></svg>`,
+  // Βέλος κύλισης
+  arrowDown: `<svg class="ico-arrow" viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v29M2.5 25.5 8 31.5l5.5-6"/></svg>`,
+};
+
 // ---- structured data: the clinic (LocalBusiness / Dentist) ----------
 const clinicLD = {
   "@type": ["Dentist", "MedicalBusiness", "LocalBusiness"],
@@ -135,7 +164,7 @@ function header(depth, active = "") {
   ).join("\n            ");
   return `
   <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
-  <header class="site-header" id="top">
+  <header class="site-header${active === "home" ? " site-header--home" : ""}" id="top">
     <nav class="nav container" aria-label="Κύρια πλοήγηση">
       <a href="${r("index.html")}" class="brand" aria-label="${attr(BIZ.name)} — Αρχική">
         <img src="${r("assets/logo.png")}" alt="${attr(BIZ.name)}" class="brand-logo" width="180" height="120" />
@@ -295,16 +324,22 @@ function pageHome() {
   <main id="main">
     <section class="hero" id="hero">
       <div class="hero-inner container">
-        <p class="eyebrow reveal">Χειρουργός Οδοντίατρος · Σίνδος Θεσσαλονίκης</p>
+        <img class="hero-logo reveal" src="${r("assets/logo-mark.png")}" alt="${attr(BIZ.name)} — Where Science Meets Art" width="514" height="514" fetchpriority="high" />
         <h1 class="hero-title reveal">Dental Harmony<span class="hero-title-sub">Clinic</span></h1>
         <p class="hero-tagline reveal">Where Science Meets <em>Art.</em></p>
-        <p class="hero-lead reveal">Η επιστημονική τεκμηρίωση συναντά την αισθητική αντίληψη — για ένα χαμόγελο φυσικό, λειτουργικό και διαχρονικό.</p>
+        <ul class="hero-pillars reveal">
+          <li>${ICONS.tooth}<span>Οδοντιατρική</span></li>
+          <li>${ICONS.face}<span>Αισθητική Ιατρική</span></li>
+          <li>${ICONS.smile}<span>Ολιστική Αντιμετώπιση</span></li>
+        </ul>
+        <p class="hero-lead reveal">Συνδυάζουμε την επιστημονική τεκμηρίωση με την αισθητική προσέγγιση — για ένα <em>χαμόγελο</em> υγιές, λειτουργικό και <em>αρμονικό</em>.</p>
         <div class="hero-actions reveal">
           <a href="${r("epikoinonia.html")}" class="btn btn-primary">Κλείστε Ραντεβού</a>
           <a href="${r("ypiresies/index.html")}" class="btn btn-ghost">Οι Υπηρεσίες μας</a>
         </div>
+        <a class="hero-scroll" href="#about" aria-label="Μετάβαση στην επόμενη ενότητα"><span class="hero-mouse" aria-hidden="true"></span>${ICONS.arrowDown}</a>
+        <p class="hero-loc">${ICONS.pin}<span>${esc(BIZ.area)}, ${esc(BIZ.city)}ς</span></p>
       </div>
-      <div class="hero-scroll" aria-hidden="true"><span></span></div>
     </section>
 
     <div class="strip" aria-hidden="true">
