@@ -5,7 +5,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BASE, BIZ, SERVICES, POSTS } from "./data.mjs";
+import { BASE, BIZ, SERVICES, AREAS, POSTS } from "./data.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = (p, html) => {
@@ -267,6 +267,10 @@ function footer(depth) {
       <p class="footer-copy">© <span id="year">2026</span> ${esc(BIZ.legalName)}. Με επιφύλαξη παντός δικαιώματος.</p>
       <p class="cb-credit">Made by <a href="https://clinicbrain.gr/?utm_source=client-site&amp;utm_medium=footer&amp;utm_campaign=made-by" target="_blank" rel="noopener noreferrer">CLINICBRAIN</a></p>
     </div>
+
+    <p class="footer-areas">
+      Εξυπηρετούμε: ${AREAS.map((a) => `<a href="${r("perioches/" + a.slug + ".html")}">${esc(a.name)}</a>`).join(" <span aria-hidden=\"true\">·</span> ")}
+    </p>
   </footer>
   <script src="${r("main.js")}" defer></script>
 </body>
@@ -621,6 +625,81 @@ function pageService(s, idx) {
 }
 
 // ====================================================================
+//  PAGE: AREA DETAIL
+//  Τοπικές σελίδες προσγείωσης (local SEO). Δεν υπάρχουν στο μενού ούτε
+//  σε σελίδα-κατηγορία — μόνο μία διακριτική γραμμή στο footer και το
+//  sitemap τις καθιστούν προσβάσιμες/ανιχνεύσιμες.
+// ====================================================================
+function pageArea(a) {
+  const depth = 1;
+  const r = (p) => rel(depth, p);
+  const trail = [
+    { name: "Αρχική", rel: "index.html", path: "index.html" },
+    { name: a.name, rel: "perioches/" + a.slug + ".html", path: "perioches/" + a.slug + ".html" },
+  ];
+  const localFaq = [
+    [`Πού βρίσκεται το οδοντιατρείο;`, `Το Dental Harmony Clinic βρίσκεται στη ${BIZ.street}, ${BIZ.area}, ${BIZ.city}, Τ.Κ. ${BIZ.postal}, με εύκολη πρόσβαση από ${a.name}.`],
+    [`Πώς κλείνω ραντεβού;`, `Καλέστε στο ${BIZ.phoneDisplay} ή στείλτε email στο ${BIZ.email}. Λειτουργούμε κατόπιν ραντεβού.`],
+    [`Ποιες υπηρεσίες προσφέρετε;`, `Προσφέρουμε πλήρες φάσμα: αισθητική & αποκαταστατική οδοντιατρική, οδοντικά εμφυτεύματα, ορθοδοντική με διαφανείς νάρθηκες, ενδοδοντία, λεύκανση, παιδοδοντία και αισθητική προσώπου.`],
+  ];
+  const ld = [
+    breadcrumbLD(depth, trail),
+    { "@context": "https://schema.org", ...clinicLD, areaServed: a.name },
+    faqLD(localFaq),
+  ];
+  return head({
+    depth,
+    title: a.title,
+    desc: a.desc,
+    canonical: "perioches/" + a.slug + ".html",
+    keywords: a.keywords,
+    ld,
+  }) +
+    header(depth) +
+    crumbs(depth, trail) +
+    `
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow reveal">Περιοχή εξυπηρέτησης</p>
+        <h1 class="page-title reveal">${esc(a.h1)}</h1>
+        <p class="page-lead reveal">${esc(a.blurb)}</p>
+        <div class="hero-actions reveal">
+          <a href="tel:${BIZ.phoneIntl}" class="btn btn-primary">Καλέστε ${esc(BIZ.phoneDisplay)}</a>
+          <a href="${r("epikoinonia.html")}" class="btn btn-ghost">Επικοινωνία &amp; Χάρτης</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc-detail">
+      <div class="container svc-detail-grid">
+        <article class="svc-body">
+          <h2 class="reveal">Οι υπηρεσίες μας για κατοίκους ${esc(a.name)}</h2>
+          <ul class="ticks two-col">
+            ${SERVICES.map((s) => `<li class="reveal"><a href="${r("ypiresies/" + s.slug + ".html")}">${esc(s.h1)}</a></li>`).join("\n            ")}
+          </ul>
+          <h2 class="reveal">Συχνές ερωτήσεις</h2>
+          <div class="faq">
+            ${localFaq.map(([q, ans]) => `<details class="faq-item reveal"><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join("\n            ")}
+          </div>
+        </article>
+        <aside class="svc-aside">
+          <div class="aside-card reveal">
+            <h3>Στοιχεία επικοινωνίας</h3>
+            <p class="aside-meta">${esc(BIZ.street)}, ${esc(BIZ.area)}<br />${esc(BIZ.city)}, ${esc(BIZ.postal)}</p>
+            <a href="tel:${BIZ.phoneIntl}" class="btn btn-primary btn-block">${esc(BIZ.phoneDisplay)}</a>
+            <a href="mailto:${BIZ.email}" class="btn btn-ghost btn-block">${esc(BIZ.email)}</a>
+            <p class="aside-meta">${esc(BIZ.hours)}</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>` +
+    ctaBand(depth) +
+    footer(depth);
+}
+
+// ====================================================================
 //  PAGE: BLOG HUB
 // ====================================================================
 function pageBlogHub() {
@@ -837,6 +916,7 @@ function buildSitemap() {
     { loc: "i-giatros.html", pr: "0.8", cf: "monthly" },
     { loc: "ypiresies/index.html", pr: "0.9", cf: "monthly" },
     ...SERVICES.map((s) => ({ loc: "ypiresies/" + s.slug + ".html", pr: "0.9", cf: "monthly" })),
+    ...AREAS.map((a) => ({ loc: "perioches/" + a.slug + ".html", pr: "0.7", cf: "monthly" })),
     { loc: "blog/index.html", pr: "0.7", cf: "weekly" },
     ...POSTS.map((p) => ({ loc: "blog/" + p.slug + ".html", pr: "0.6", cf: "monthly", lm: p.date })),
     { loc: "epikoinonia.html", pr: "0.8", cf: "yearly" },
@@ -867,6 +947,7 @@ write("i-giatros.html", pageAbout());
 write("epikoinonia.html", pageContact());
 write("ypiresies/index.html", pageServicesHub());
 SERVICES.forEach((s, i) => write("ypiresies/" + s.slug + ".html", pageService(s, i)));
+AREAS.forEach((a) => write("perioches/" + a.slug + ".html", pageArea(a)));
 write("blog/index.html", pageBlogHub());
 POSTS.forEach((p) => write("blog/" + p.slug + ".html", pagePost(p)));
 out("sitemap.xml", buildSitemap());

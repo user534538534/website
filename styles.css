@@ -691,6 +691,21 @@ a { color: inherit; text-decoration: none; }
 .cb-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .cb-credit a:hover { opacity: 1; color: var(--blush); }
 
+/* Διακριτική γραμμή περιοχών — κρατά τις τοπικές σελίδες ανιχνεύσιμες
+   χωρίς να τις προβάλλει στην πλοήγηση. */
+.footer-areas {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gap) 1.6rem;
+  font-size: 0.72rem;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  opacity: 0.45;
+}
+.footer-areas a { transition: opacity .3s var(--ease), color .3s var(--ease); }
+.footer-areas a:hover { color: var(--blush); }
+.footer-areas span { padding-inline: 0.3rem; }
+
 /* ============================================================
    Reveal animation
    ============================================================ */
