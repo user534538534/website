@@ -803,13 +803,26 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 24px 50px -24px rgba(74, 61, 51, 0.5);
   opacity: 0;
   visibility: hidden;
-  transition: opacity .3s var(--ease), transform .3s var(--ease);
+  /* Κλείνει με μικρή καθυστέρηση χάριτος, ώστε μια βιαστική διαγώνια
+     κίνηση του ποντικιού να μην το εξαφανίζει. */
+  transition: opacity .28s var(--ease) .22s, transform .28s var(--ease) .22s,
+              visibility 0s linear .5s;
   z-index: 50;
+}
+/* Αόρατη «γέφυρα» που καλύπτει το κενό ανάμεσα στο «Υπηρεσίες» και το
+   πάνελ — χωρίς αυτήν το hover χάνεται στη διαδρομή και το μενού κλείνει. */
+.has-sub > .sub::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: -14px;
+  height: 14px;
 }
 .has-sub:hover > .sub,
 .has-sub:focus-within > .sub {
   opacity: 1; visibility: visible;
   transform: translateX(-50%) translateY(0);
+  transition: opacity .28s var(--ease), transform .28s var(--ease), visibility 0s;
 }
 .has-sub > .sub li { display: block; }
 .has-sub > .sub a {
@@ -1165,6 +1178,7 @@ a.svc:hover .svc-more { color: var(--rose); transform: translateX(4px); }
     padding: 0.4rem 0 0 0.8rem;
   }
   .has-sub > .sub a { padding: 0.4rem 0; }
+  .has-sub > .sub::before { display: none; }
   .nav-links { overflow-y: auto; align-items: stretch; }
 }
 
