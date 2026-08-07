@@ -5,7 +5,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BASE, BIZ, SERVICES, AREAS, POSTS } from "./data.mjs";
+import { BASE, BIZ, SERVICES, POSTS } from "./data.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = (p, html) => {
@@ -172,7 +172,6 @@ function header(depth, active = "") {
             ${svcLinks}
           </ul>
         </li>
-        <li><a href="${r("perioches/index.html")}"${on("areas")}>Περιοχές</a></li>
         <li><a href="${r("blog/index.html")}"${on("blog")}>Blog</a></li>
         <li><a href="${r("epikoinonia.html")}"${on("contact")}>Επικοινωνία</a></li>
         <li><a href="${r("epikoinonia.html")}" class="btn btn-nav">Ραντεβού</a></li>
@@ -249,7 +248,6 @@ function footer(depth) {
           <a href="${r("index.html")}">Αρχική</a>
           <a href="${r("i-giatros.html")}">Η Γιατρός</a>
           <a href="${r("ypiresies/index.html")}">Όλες οι Υπηρεσίες</a>
-          <a href="${r("perioches/index.html")}">Περιοχές που Εξυπηρετούμε</a>
           <a href="${r("blog/index.html")}">Blog</a>
           <a href="${r("epikoinonia.html")}">Επικοινωνία</a>
         </nav>
@@ -382,18 +380,6 @@ function pageHome() {
         <span class="philosophy-mark" aria-hidden="true">&ldquo;</span>
         <blockquote>Βασική μας φιλοσοφία είναι η <em>εξατομικευμένη προσέγγιση</em> κάθε ασθενούς — συνδυάζοντας την επιστημονική τεκμηρίωση, τη σύγχρονη τεχνολογία και την αισθητική αντίληψη, ώστε να προσφέρουμε φυσικά, λειτουργικά και μακροχρόνια αποτελέσματα.</blockquote>
         <cite class="philosophy-cite">Δρ. Μαγδαληνή Δήμου · Χειρουργός Οδοντίατρος</cite>
-      </div>
-    </section>
-
-    <section class="areas-teaser">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Περιοχές</p>
-          <h2 class="section-title">Εξυπηρετούμε τη δυτική Θεσσαλονίκη</h2>
-        </div>
-        <div class="chips reveal">
-          ${AREAS.map((a) => `<a href="${r("perioches/" + a.slug + ".html")}" class="chip">${esc(a.name)}</a>`).join("\n          ")}
-        </div>
       </div>
     </section>
   </main>` +
@@ -635,128 +621,6 @@ function pageService(s, idx) {
 }
 
 // ====================================================================
-//  PAGE: AREAS HUB
-// ====================================================================
-function pageAreasHub() {
-  const depth = 1;
-  const r = (p) => rel(depth, p);
-  const trail = [
-    { name: "Αρχική", rel: "index.html", path: "index.html" },
-    { name: "Περιοχές", rel: "perioches/index.html", path: "perioches/index.html" },
-  ];
-  const cards = AREAS.map(
-    (a) => `
-        <a class="area-card reveal" href="${r("perioches/" + a.slug + ".html")}">
-          <h2>${esc(a.name)}</h2>
-          <p>${esc(a.blurb)}</p>
-          <span class="svc-more">Δείτε περισσότερα →</span>
-        </a>`
-  ).join("");
-  const ld = [breadcrumbLD(depth, trail)];
-  return head({
-    depth,
-    title: "Περιοχές που Εξυπηρετούμε — Δυτική Θεσσαλονίκη | Dental Harmony",
-    desc: "Το Dental Harmony Clinic στη Σίνδο εξυπηρετεί Σίνδο, Θεσσαλονίκη, Διαβατά, Καλοχώρι, Ιωνία & Εύοσμο. Οδοντιατρική & αισθητική φροντίδα κοντά σας.",
-    canonical: "perioches/index.html",
-    keywords: "οδοντίατρος δυτική Θεσσαλονίκη, οδοντίατρος Σίνδος, Διαβατά, Καλοχώρι, Εύοσμος, Ιωνία",
-    ld,
-  }) +
-    header(depth, "areas") +
-    crumbs(depth, trail) +
-    `
-  <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <p class="eyebrow reveal">Περιοχές</p>
-        <h1 class="page-title reveal">Κοντά σας, στη δυτική Θεσσαλονίκη</h1>
-        <p class="page-lead reveal">Με έδρα τη Σίνδο, εξυπηρετούμε ασθενείς από όλη τη δυτική Θεσσαλονίκη και τον Δήμο Δέλτα.</p>
-      </div>
-    </section>
-    <section class="areas">
-      <div class="container">
-        <div class="areas-grid">${cards}
-        </div>
-      </div>
-    </section>
-  </main>` +
-    ctaBand(depth) +
-    footer(depth);
-}
-
-// ====================================================================
-//  PAGE: AREA DETAIL
-// ====================================================================
-function pageArea(a) {
-  const depth = 1;
-  const r = (p) => rel(depth, p);
-  const trail = [
-    { name: "Αρχική", rel: "index.html", path: "index.html" },
-    { name: "Περιοχές", rel: "perioches/index.html", path: "perioches/index.html" },
-    { name: a.name, rel: "perioches/" + a.slug + ".html", path: "perioches/" + a.slug + ".html" },
-  ];
-  const localFaq = [
-    [`Πού βρίσκεται το οδοντιατρείο;`, `Το Dental Harmony Clinic βρίσκεται στη ${BIZ.street}, ${BIZ.area}, ${BIZ.city}, Τ.Κ. ${BIZ.postal}, με εύκολη πρόσβαση από ${a.name}.`],
-    [`Πώς κλείνω ραντεβού;`, `Καλέστε στο ${BIZ.phoneDisplay} ή στείλτε email στο ${BIZ.email}. Λειτουργούμε κατόπιν ραντεβού.`],
-    [`Ποιες υπηρεσίες προσφέρετε;`, `Προσφέρουμε πλήρες φάσμα: αισθητική & αποκαταστατική οδοντιατρική, οδοντικά εμφυτεύματα, ορθοδοντική με διαφανείς νάρθηκες, ενδοδοντία, λεύκανση, παιδοδοντία και αισθητική προσώπου.`],
-  ];
-  const ld = [
-    breadcrumbLD(depth, trail),
-    { "@context": "https://schema.org", ...clinicLD, areaServed: a.name },
-    faqLD(localFaq),
-  ];
-  return head({
-    depth,
-    title: a.title,
-    desc: a.desc,
-    canonical: "perioches/" + a.slug + ".html",
-    keywords: a.keywords,
-    ld,
-  }) +
-    header(depth, "areas") +
-    crumbs(depth, trail) +
-    `
-  <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <p class="eyebrow reveal">Περιοχή εξυπηρέτησης</p>
-        <h1 class="page-title reveal">${esc(a.h1)}</h1>
-        <p class="page-lead reveal">${esc(a.blurb)}</p>
-        <div class="hero-actions reveal">
-          <a href="tel:${BIZ.phoneIntl}" class="btn btn-primary">Καλέστε ${esc(BIZ.phoneDisplay)}</a>
-          <a href="${r("epikoinonia.html")}" class="btn btn-ghost">Επικοινωνία &amp; Χάρτης</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="svc-detail">
-      <div class="container svc-detail-grid">
-        <article class="svc-body">
-          <h2 class="reveal">Οι υπηρεσίες μας για κατοίκους ${esc(a.name)}</h2>
-          <ul class="ticks two-col">
-            ${SERVICES.map((s) => `<li class="reveal"><a href="${r("ypiresies/" + s.slug + ".html")}">${esc(s.h1)}</a></li>`).join("\n            ")}
-          </ul>
-          <h2 class="reveal">Συχνές ερωτήσεις</h2>
-          <div class="faq">
-            ${localFaq.map(([q, ans]) => `<details class="faq-item reveal"><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join("\n            ")}
-          </div>
-        </article>
-        <aside class="svc-aside">
-          <div class="aside-card reveal">
-            <h3>Στοιχεία επικοινωνίας</h3>
-            <p class="aside-meta">${esc(BIZ.street)}, ${esc(BIZ.area)}<br />${esc(BIZ.city)}, ${esc(BIZ.postal)}</p>
-            <a href="tel:${BIZ.phoneIntl}" class="btn btn-primary btn-block">${esc(BIZ.phoneDisplay)}</a>
-            <a href="mailto:${BIZ.email}" class="btn btn-ghost btn-block">${esc(BIZ.email)}</a>
-            <p class="aside-meta">${esc(BIZ.hours)}</p>
-          </div>
-        </aside>
-      </div>
-    </section>
-  </main>` +
-    ctaBand(depth) +
-    footer(depth);
-}
-
-// ====================================================================
 //  PAGE: BLOG HUB
 // ====================================================================
 function pageBlogHub() {
@@ -846,8 +710,16 @@ function pagePost(p) {
     },
     faqLD(p.faq),
   ];
+  // [τίτλος, κείμενο, λίστα?] — ο τρίτος όρος είναι προαιρετικά bullets
   const bodyHtml = p.body
-    .map(([h, t]) => (h ? `<h2 class="reveal">${esc(h)}</h2>\n          <p class="reveal">${esc(t)}</p>` : `<p class="reveal lead-p">${esc(t)}</p>`))
+    .map(([h, t, list]) => {
+      const head = h ? `<h2 class="reveal">${esc(h)}</h2>\n          ` : "";
+      const para = h ? `<p class="reveal">${esc(t)}</p>` : `<p class="reveal lead-p">${esc(t)}</p>`;
+      const items = list
+        ? `\n          <ul class="ticks">\n            ${list.map((i) => `<li class="reveal">${esc(i)}</li>`).join("\n            ")}\n          </ul>`
+        : "";
+      return head + para + items;
+    })
     .join("\n          ");
   return head({
     depth,
@@ -965,8 +837,6 @@ function buildSitemap() {
     { loc: "i-giatros.html", pr: "0.8", cf: "monthly" },
     { loc: "ypiresies/index.html", pr: "0.9", cf: "monthly" },
     ...SERVICES.map((s) => ({ loc: "ypiresies/" + s.slug + ".html", pr: "0.9", cf: "monthly" })),
-    { loc: "perioches/index.html", pr: "0.7", cf: "monthly" },
-    ...AREAS.map((a) => ({ loc: "perioches/" + a.slug + ".html", pr: "0.7", cf: "monthly" })),
     { loc: "blog/index.html", pr: "0.7", cf: "weekly" },
     ...POSTS.map((p) => ({ loc: "blog/" + p.slug + ".html", pr: "0.6", cf: "monthly", lm: p.date })),
     { loc: "epikoinonia.html", pr: "0.8", cf: "yearly" },
@@ -997,8 +867,6 @@ write("i-giatros.html", pageAbout());
 write("epikoinonia.html", pageContact());
 write("ypiresies/index.html", pageServicesHub());
 SERVICES.forEach((s, i) => write("ypiresies/" + s.slug + ".html", pageService(s, i)));
-write("perioches/index.html", pageAreasHub());
-AREAS.forEach((a) => write("perioches/" + a.slug + ".html", pageArea(a)));
 write("blog/index.html", pageBlogHub());
 POSTS.forEach((p) => write("blog/" + p.slug + ".html", pagePost(p)));
 out("sitemap.xml", buildSitemap());

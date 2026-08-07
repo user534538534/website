@@ -1011,45 +1011,6 @@ a.svc:hover .svc-more { color: var(--rose); transform: translateX(4px); }
 }
 .cred-v { color: var(--ink-soft); font-size: 0.95rem; }
 
-/* Areas */
-.areas-teaser { padding-block: var(--section-y); }
-.chips { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
-.chip {
-  padding: 0.7rem 1.4rem;
-  border: 1px solid var(--rose);
-  border-radius: 100px;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  color: var(--cocoa);
-  transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
-}
-.chip:hover { background: var(--cocoa); color: var(--cream); transform: translateY(-2px); }
-
-.areas { padding-block: clamp(2rem, 4vw, 3rem) var(--section-y); }
-.areas-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.4rem;
-}
-.area-card {
-  display: block;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 2rem;
-  color: inherit;
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
-}
-.area-card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -34px rgba(74, 61, 51, 0.4); }
-.area-card h2 {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.7rem;
-  color: var(--cocoa);
-  margin: 0 0 0.7rem;
-}
-.area-card p { color: var(--ink-soft); font-size: 0.95rem; margin: 0 0 1rem; }
-
 /* Blog */
 .posts { padding-block: clamp(2rem, 4vw, 3rem) var(--section-y); }
 .posts-grid {
