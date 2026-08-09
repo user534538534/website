@@ -422,9 +422,10 @@ a { color: inherit; text-decoration: none; }
 /* ============================================================
    Marquee strip
    ============================================================ */
+/* Ίδιο χρώμα με τα κουμπιά «Ραντεβού» (.btn-primary / .btn-nav) */
 .strip {
-  background: var(--cocoa);
-  color: var(--sand);
+  background: var(--rose-deep);
+  color: var(--white);
   overflow: hidden;
   padding-block: 1.05rem;
 }
@@ -441,7 +442,7 @@ a { color: inherit; text-decoration: none; }
   font-style: italic;
   letter-spacing: 0.02em;
 }
-.strip-track .dot { color: var(--rose); font-style: normal; }
+.strip-track .dot { color: var(--blush); font-style: normal; }
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
