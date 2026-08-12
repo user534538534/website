@@ -49,12 +49,12 @@ node build/build.mjs
 ## ⚠️ Πριν το live — επιβεβαιώστε/διορθώστε
 
 1. **Domain**: όλα τα canonical/OG/sitemap URLs χρησιμοποιούν
-   `https://dentalharmony.gr`. Αλλάξτε το `BASE` στο `build/data.mjs` αν διαφέρει.
+   `https://dentalharmonyclinic.gr`. Αλλάξτε το `BASE` στο `build/data.mjs` αν διαφέρει.
 2. **Social URLs**: τα `instagram`/`tiktok`/`facebook` στο `data.mjs` είναι
    εικαζόμενα (`.../drmagdalinidimou`). Βάλτε τα πραγματικά profile links.
 3. **Συντεταγμένες χάρτη** (`lat`/`lng` στο `data.mjs`): προσεγγιστικές για Σίνδο.
    Βάλτε τις ακριβείς για σωστό pin στο Google.
-4. **Email `info@dentalharmony.gr`**: πρέπει να δημιουργηθεί στον πάροχο του domain
+4. **Email `info@dentalharmonyclinic.gr`**: πρέπει να δημιουργηθεί στον πάροχο του domain
    (π.χ. Google Workspace) — δεν αφορά τον κώδικα.
 5. Μετά το live: υποβολή `sitemap.xml` στο Google Search Console + δημιουργία
    Google Business Profile για τοπικό SEO.

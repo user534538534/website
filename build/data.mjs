@@ -3,7 +3,7 @@
 //  Single source of truth for the static-site generator.
 // ============================================================
 
-export const BASE = "https://dentalharmony.gr";
+export const BASE = "https://dentalharmonyclinic.gr";
 
 export const BIZ = {
   name: "Dental Harmony Clinic",
@@ -14,7 +14,7 @@ export const BIZ = {
   tagline: "Where Science Meets Art.",
   phoneDisplay: "697 213 6859",
   phoneIntl: "+306972136859",
-  email: "info@dentalharmony.gr",
+  email: "info@dentalharmonyclinic.gr",
   street: "Γερμανού Καραβαγγέλη 13",
   area: "Σίνδος",
   city: "Θεσσαλονίκη",
