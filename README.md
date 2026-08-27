@@ -56,8 +56,21 @@ node build/build.mjs
    Βάλτε τις ακριβείς για σωστό pin στο Google.
 4. **Email `info@dentalharmonyclinic.gr`**: πρέπει να δημιουργηθεί στον πάροχο του domain
    (π.χ. Google Workspace) — δεν αφορά τον κώδικα.
-5. Μετά το live: υποβολή `sitemap.xml` στο Google Search Console + δημιουργία
+5. **Calendly**: το `calendly` στο `data.mjs` δείχνει στο
+   `https://calendly.com/drmagdalinidimou/30min`. Αν αλλάξει ο τύπος ραντεβού
+   (π.χ. `/60min`), αρκεί να αλλάξει εκεί και να ξανατρέξει το build.
+6. Μετά το live: υποβολή `sitemap.xml` στο Google Search Console + δημιουργία
    Google Business Profile για τοπικό SEO.
+
+## Ραντεβού (Calendly)
+
+- Κάθε κουμπί ραντεβού έχει `data-calendly` και ανοίγει το ημερολόγιο σε **popup**
+  (το `main.js` φορτώνει το `widget.js` της Calendly μόνο στο πρώτο κλικ).
+- Στη σελίδα `epikoinonia.html` υπάρχει ενσωματωμένο (inline) ημερολόγιο στο
+  `#booking` — εκεί τα κουμπιά κάνουν scroll αντί για popup.
+- Χωρίς JavaScript, κάθε κουμπί οδηγεί στο `epikoinonia.html#booking`.
+- Το URL ζει σε ένα σημείο (`BIZ.calendly` στο `data.mjs`) και περνά στις σελίδες
+  ως `<body data-calendly="…">`.
 
 ## Τοπική προεπισκόπηση
 

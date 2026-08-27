@@ -29,6 +29,8 @@ export const BIZ = {
   tiktok: "https://www.tiktok.com/@drmagdalinidimou",
   facebook: "https://www.facebook.com/drmagdalinidimou",
   social: "@drmagdalinidimou",
+  // Online κρατήσεις — Calendly (ημερολόγιο σε popup + inline στη σελίδα επικοινωνίας)
+  calendly: "https://calendly.com/drmagdalinidimou/30min",
 };
 
 // ---------------- SERVICES ----------------
