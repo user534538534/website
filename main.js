@@ -154,7 +154,9 @@
   }
 
   document.addEventListener("click", function (e) {
-    var trigger = e.target.closest("[data-calendly]");
+    // Προσοχή: το <body> κρατά το data-calendly ως ρύθμιση (URL), οπότε το
+    // closest() θα το «έπιανε» σε ΚΑΘΕ κλικ. Δεχόμαστε μόνο πραγματικά κουμπιά.
+    var trigger = e.target.closest("a[data-calendly], button[data-calendly]");
     if (!trigger) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
