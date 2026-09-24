@@ -21,9 +21,9 @@ export const BIZ = {
   region: "Κεντρική Μακεδονία",
   postal: "57400",
   country: "GR",
-  // Προσεγγιστικές συντεταγμένες Σίνδου — επιβεβαιώστε/διορθώστε αν χρειάζεται.
-  lat: 40.6742,
-  lng: 22.8036,
+  // Το pin της Google για «Γερμανού Καραβαγγέλη 13, Σίνδος 574 00».
+  lat: 40.669493,
+  lng: 22.805198,
   hours: "Δευτέρα – Παρασκευή, 09:00 – 21:00 (κατόπιν ραντεβού)",
   instagram: "https://www.instagram.com/drmagdalinidimou",
   tiktok: "https://www.tiktok.com/@drmagdalinidimou",

@@ -52,8 +52,8 @@ node build/build.mjs
    `https://dentalharmonyclinic.gr`. Αλλάξτε το `BASE` στο `build/data.mjs` αν διαφέρει.
 2. **Social URLs**: τα `instagram`/`tiktok`/`facebook` στο `data.mjs` είναι
    εικαζόμενα (`.../drmagdalinidimou`). Βάλτε τα πραγματικά profile links.
-3. **Συντεταγμένες χάρτη** (`lat`/`lng` στο `data.mjs`): προσεγγιστικές για Σίνδο.
-   Βάλτε τις ακριβείς για σωστό pin στο Google.
+3. **Συντεταγμένες χάρτη** (`lat`/`lng` στο `data.mjs`): το pin της Google για
+   Γερμανού Καραβαγγέλη 13. Αν δημιουργηθεί προφίλ Google Business, ταιριάξτε τις με αυτό.
 4. **Email `info@dentalharmonyclinic.gr`**: πρέπει να δημιουργηθεί στον πάροχο του domain
    (π.χ. Google Workspace) — δεν αφορά τον κώδικα.
 5. **Calendly**: το `calendly` στο `data.mjs` δείχνει στο
