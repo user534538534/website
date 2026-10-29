@@ -56,21 +56,21 @@ node build/build.mjs
    Γερμανού Καραβαγγέλη 13. Αν δημιουργηθεί προφίλ Google Business, ταιριάξτε τις με αυτό.
 4. **Email `info@dentalharmonyclinic.gr`**: πρέπει να δημιουργηθεί στον πάροχο του domain
    (π.χ. Google Workspace) — δεν αφορά τον κώδικα.
-5. **Calendly**: το `calendly` στο `data.mjs` δείχνει στο
-   `https://calendly.com/drmagdalinidimou/30min`. Αν αλλάξει ο τύπος ραντεβού
-   (π.χ. `/60min`), αρκεί να αλλάξει εκεί και να ξανατρέξει το build.
+5. **Ραντεβού (ArtionJuno)**: το `booking` στο `data.mjs` δείχνει στο ημερολόγιο
+   του ArtionJuno. Αν αλλάξει, αρκεί να αλλάξει εκεί και να ξανατρέξει το build.
 6. Μετά το live: υποβολή `sitemap.xml` στο Google Search Console + δημιουργία
    Google Business Profile για τοπικό SEO.
 
-## Ραντεβού (Calendly)
+## Ραντεβού (ArtionJuno)
 
-- Κάθε κουμπί ραντεβού έχει `data-calendly` και ανοίγει το ημερολόγιο σε **popup**
-  (το `main.js` φορτώνει το `widget.js` της Calendly μόνο στο πρώτο κλικ).
+- Κάθε κουμπί ραντεβού έχει `data-booking` και ανοίγει το ημερολόγιο σε **popup**
+  (το `main.js` φτιάχνει το iframe του ArtionJuno μόνο στο πρώτο κλικ, και
+  προσθέτει την παράμετρο `cu` με την τρέχουσα σελίδα σε base64).
 - Στη σελίδα `epikoinonia.html` υπάρχει ενσωματωμένο (inline) ημερολόγιο στο
   `#booking` — εκεί τα κουμπιά κάνουν scroll αντί για popup.
 - Χωρίς JavaScript, κάθε κουμπί οδηγεί στο `epikoinonia.html#booking`.
-- Το URL ζει σε ένα σημείο (`BIZ.calendly` στο `data.mjs`) και περνά στις σελίδες
-  ως `<body data-calendly="…">`.
+- Το URL ζει σε ένα σημείο (`BIZ.booking` στο `data.mjs`) και περνά στις σελίδες
+  ως `<body data-booking="…">`.
 
 ## Τοπική προεπισκόπηση
 

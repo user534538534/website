@@ -29,8 +29,9 @@ export const BIZ = {
   tiktok: "https://www.tiktok.com/@drmagdalinidimou",
   facebook: "https://www.facebook.com/drmagdalinidimou",
   social: "@drmagdalinidimou",
-  // Online κρατήσεις — Calendly (ημερολόγιο σε popup + inline στη σελίδα επικοινωνίας)
-  calendly: "https://calendly.com/drmagdalinidimou/30min",
+  // Online κρατήσεις — ArtionJuno (ημερολόγιο σε popup + inline στη σελίδα επικοινωνίας).
+  // Το main.js προσθέτει μόνο του το &cu=<τρέχουσα σελίδα> που ζητά το ArtionJuno.
+  booking: "https://dimou.artionjuno.com/portal/booking/calendar/a2fd5e1d-a657-4fa6-a567-62ade70e086b/true?locale=el",
 };
 
 // ---------------- SERVICES ----------------

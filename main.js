@@ -47,48 +47,32 @@
   }
 
   // ------------------------------------------------------------------
-  // Calendly — ημερολόγιο ραντεβού
-  // Κάθε κουμπί με [data-calendly] ανοίγει το ημερολόγιο σε popup.
-  // Στη σελίδα επικοινωνίας (όπου υπάρχει inline widget) απλώς κάνει
+  // ArtionJuno — ημερολόγιο ραντεβού
+  // Κάθε κουμπί με [data-booking] ανοίγει το ημερολόγιο σε popup.
+  // Στη σελίδα επικοινωνίας (όπου υπάρχει inline ημερολόγιο) απλώς κάνει
   // scroll σε αυτό. Χωρίς JS, το href οδηγεί στο epikoinonia.html#booking.
   // ------------------------------------------------------------------
+  var BOOK_BASE =
+    document.body.getAttribute("data-booking") ||
+    "https://dimou.artionjuno.com/portal/booking/calendar/a2fd5e1d-a657-4fa6-a567-62ade70e086b/true?locale=el";
+  // Το ArtionJuno θέλει την τρέχουσα σελίδα σε base64 (παράμετρος cu)
   var CAL_URL =
-    document.body.getAttribute("data-calendly") ||
-    "https://calendly.com/drmagdalinidimou/30min";
-  var CAL_SCRIPT = "https://assets.calendly.com/assets/external/widget.js";
-  var CAL_CSS = "https://assets.calendly.com/assets/external/widget.css";
-  var calLoading = null;
+    BOOK_BASE + (BOOK_BASE.indexOf("?") > -1 ? "&" : "?") +
+    "cu=" + btoa(unescape(encodeURIComponent(window.location.href)));
 
-  // Φόρτωση του widget.js/css μία φορά, on demand
-  function loadCalendly() {
-    if (calLoading) return calLoading;
-    calLoading = new Promise(function (resolve, reject) {
-      if (window.Calendly) return resolve(window.Calendly);
-      if (!document.querySelector('link[href="' + CAL_CSS + '"]')) {
-        var css = document.createElement("link");
-        css.rel = "stylesheet";
-        css.href = CAL_CSS;
-        document.head.appendChild(css);
-      }
-      var s = document.createElement("script");
-      s.src = CAL_SCRIPT;
-      s.async = true;
-      s.onload = function () { resolve(window.Calendly); };
-      s.onerror = function () { calLoading = null; reject(new Error("Calendly load failed")); };
-      document.head.appendChild(s);
-    });
-    return calLoading;
+  function makeIframe(onload) {
+    var f = document.createElement("iframe");
+    f.src = CAL_URL;
+    f.title = "Κλείστε ραντεβού online";
+    f.width = "100%";
+    f.style.border = "0";
+    if (onload) f.addEventListener("load", onload);
+    return f;
   }
 
-  // Inline widget (σελίδα επικοινωνίας)
-  var inlineWidget = document.querySelector(".calendly-inline-widget");
-  if (inlineWidget) {
-    loadCalendly().catch(function () {
-      inlineWidget.innerHTML =
-        '<p class="cal-error">Το ημερολόγιο δεν φόρτωσε. <a href="' +
-        CAL_URL + '" target="_blank" rel="noopener noreferrer">Ανοίξτε το σε νέα καρτέλα →</a></p>';
-    });
-  }
+  // Inline ημερολόγιο (σελίδα επικοινωνίας)
+  var inlineWidget = document.getElementById("aj-iframe");
+  if (inlineWidget) inlineWidget.appendChild(makeIframe());
 
   // Popup
   var modal = null;
@@ -130,18 +114,10 @@
 
     if (modalInit) return;
     modalInit = true;
-    loadCalendly()
-      .then(function (Calendly) {
-        Calendly.initInlineWidget({ url: CAL_URL, parentElement: modalMount });
-        var loading = modal.querySelector(".cal-loading");
-        if (loading) loading.remove();
-      })
-      .catch(function () {
-        modalInit = false;
-        modal.querySelector(".cal-modal-body").innerHTML =
-          '<p class="cal-error">Το ημερολόγιο δεν φόρτωσε. <a href="' +
-          CAL_URL + '" target="_blank" rel="noopener noreferrer">Ανοίξτε το σε νέα καρτέλα →</a></p>';
-      });
+    modalMount.appendChild(makeIframe(function () {
+      var loading = modal.querySelector(".cal-loading");
+      if (loading) loading.remove();
+    }));
   }
 
   function closeModal() {
@@ -154,9 +130,9 @@
   }
 
   document.addEventListener("click", function (e) {
-    // Προσοχή: το <body> κρατά το data-calendly ως ρύθμιση (URL), οπότε το
+    // Προσοχή: το <body> κρατά το data-booking ως ρύθμιση (URL), οπότε το
     // closest() θα το «έπιανε» σε ΚΑΘΕ κλικ. Δεχόμαστε μόνο πραγματικά κουμπιά.
-    var trigger = e.target.closest("a[data-calendly], button[data-calendly]");
+    var trigger = e.target.closest("a[data-booking], button[data-booking]");
     if (!trigger) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();

@@ -139,13 +139,12 @@ function head({ depth, title, desc, canonical, keywords, ld = [], image = "asset
   <link rel="apple-touch-icon" href="${r("assets/logo.png")}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://assets.calendly.com" />
-  <link rel="dns-prefetch" href="https://calendly.com" />
+  <link rel="preconnect" href="https://dimou.artionjuno.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${r("styles.css")}" />
   ${ldTags ? "\n  " + ldTags : ""}
 </head>
-<body data-calendly="${attr(BIZ.calendly)}">`;
+<body data-booking="${attr(BIZ.booking)}">`;
 }
 
 // ---- header ---------------------------------------------------------
@@ -174,7 +173,7 @@ function header(depth, active = "") {
         </li>
         <li><a href="${r("blog/index.html")}"${on("blog")}>Blog</a></li>
         <li><a href="${r("epikoinonia.html")}"${on("contact")}>Επικοινωνία</a></li>
-        <li><a href="${r("epikoinonia.html")}#booking" class="btn btn-nav" data-calendly>Ραντεβού</a></li>
+        <li><a href="${r("epikoinonia.html")}#booking" class="btn btn-nav" data-booking>Ραντεβού</a></li>
       </ul>
     </nav>
   </header>`;
@@ -205,7 +204,7 @@ function ctaBand(depth) {
         <p class="cta-sub">Λειτουργούμε κατόπιν ραντεβού — επικοινωνήστε μαζί μας σήμερα.</p>
       </div>
       <div class="cta-actions">
-        <a href="${r("epikoinonia.html")}#booking" class="btn btn-primary" data-calendly>Κλείστε Ραντεβού</a>
+        <a href="${r("epikoinonia.html")}#booking" class="btn btn-primary" data-booking>Κλείστε Ραντεβού</a>
         <a href="tel:${BIZ.phoneIntl}" class="btn btn-ghost">Καλέστε ${esc(BIZ.phoneDisplay)}</a>
         <a href="${r("epikoinonia.html")}" class="btn btn-ghost">Στοιχεία Επικοινωνίας</a>
       </div>
@@ -330,7 +329,7 @@ function pageHome() {
         </ul>
         <p class="hero-lead reveal">Συνδυάζουμε την επιστημονική τεκμηρίωση με την αισθητική προσέγγιση — για ένα <em>χαμόγελο</em> υγιές, λειτουργικό και <em>αρμονικό</em>.</p>
         <div class="hero-actions reveal">
-          <a href="${r("epikoinonia.html")}#booking" class="btn btn-primary" data-calendly>Κλείστε Ραντεβού</a>
+          <a href="${r("epikoinonia.html")}#booking" class="btn btn-primary" data-booking>Κλείστε Ραντεβού</a>
           <a href="${r("ypiresies/index.html")}" class="btn btn-ghost">Οι Υπηρεσίες μας</a>
         </div>
         <a class="hero-scroll" href="#about" aria-label="Μετάβαση στην επόμενη ενότητα"><span class="hero-mouse" aria-hidden="true"></span>${ICONS.arrowDown}</a>
@@ -579,7 +578,7 @@ function pageService(s, idx) {
         <p class="eyebrow reveal">Υπηρεσία ${String(idx + 1).padStart(2, "0")}</p>
         <h1 class="page-title reveal">${esc(s.h1)}</h1>
         <p class="page-lead reveal">${esc(s.lead)}</p>
-        <div class="hero-actions reveal"><a href="${r("epikoinonia.html")}#booking" class="btn btn-primary" data-calendly>Κλείστε Ραντεβού</a></div>
+        <div class="hero-actions reveal"><a href="${r("epikoinonia.html")}#booking" class="btn btn-primary" data-booking>Κλείστε Ραντεβού</a></div>
       </div>
     </section>
 
@@ -607,7 +606,7 @@ function pageService(s, idx) {
           <div class="aside-card reveal">
             <h3>Κλείστε ραντεβού</h3>
             <p>Λειτουργούμε κατόπιν ραντεβού. Δείτε τις διαθέσιμες ώρες online ή επικοινωνήστε μαζί μας.</p>
-            <a href="${r("epikoinonia.html")}#booking" class="btn btn-primary btn-block" data-calendly>Online Ραντεβού</a>
+            <a href="${r("epikoinonia.html")}#booking" class="btn btn-primary btn-block" data-booking>Online Ραντεβού</a>
             <a href="tel:${BIZ.phoneIntl}" class="btn btn-ghost btn-block">${esc(BIZ.phoneDisplay)}</a>
             <a href="mailto:${BIZ.email}" class="btn btn-ghost btn-block">${esc(BIZ.email)}</a>
             <p class="aside-meta">${esc(BIZ.street)}, ${esc(BIZ.area)}<br />${esc(BIZ.city)}, ${esc(BIZ.postal)}</p>
@@ -667,7 +666,7 @@ function pageArea(a) {
         <h1 class="page-title reveal">${esc(a.h1)}</h1>
         <p class="page-lead reveal">${esc(a.blurb)}</p>
         <div class="hero-actions reveal">
-          <a href="${r("epikoinonia.html")}#booking" class="btn btn-primary" data-calendly>Κλείστε Ραντεβού</a>
+          <a href="${r("epikoinonia.html")}#booking" class="btn btn-primary" data-booking>Κλείστε Ραντεβού</a>
           <a href="tel:${BIZ.phoneIntl}" class="btn btn-ghost">Καλέστε ${esc(BIZ.phoneDisplay)}</a>
           <a href="${r("epikoinonia.html")}" class="btn btn-ghost">Επικοινωνία &amp; Χάρτης</a>
         </div>
@@ -890,7 +889,7 @@ function pageContact() {
             <li class="reveal"><span class="contact-label">Social</span><span class="contact-value"><a href="${BIZ.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="${BIZ.tiktok}" target="_blank" rel="noopener noreferrer">TikTok</a> · <a href="${BIZ.facebook}" target="_blank" rel="noopener noreferrer">Facebook</a><br /><em>${esc(BIZ.social)}</em></span></li>
           </ul>
           <div class="contact-actions reveal">
-            <a href="#booking" class="btn btn-primary" data-calendly>Κλείστε Ραντεβού</a>
+            <a href="#booking" class="btn btn-primary" data-booking>Κλείστε Ραντεβού</a>
             <a href="tel:${BIZ.phoneIntl}" class="btn btn-ghost">Καλέστε μας</a>
             <a href="mailto:${BIZ.email}" class="btn btn-ghost">Στείλτε Email</a>
           </div>
@@ -907,10 +906,10 @@ function pageContact() {
         <h2 class="section-title reveal">Διαλέξτε ημέρα &amp; ώρα</h2>
         <p class="contact-note reveal">Δείτε τις διαθέσιμες ώρες σε πραγματικό χρόνο και κλείστε το ραντεβού σας σε λίγα δευτερόλεπτα.</p>
         <div class="booking-embed reveal">
-          <!-- Calendly inline widget begin -->
-          <div class="calendly-inline-widget" data-url="${attr(BIZ.calendly)}" style="min-width:320px;height:700px;"></div>
-          <noscript><p class="contact-note"><a href="${attr(BIZ.calendly)}" target="_blank" rel="noopener noreferrer">Κλείστε ραντεβού online →</a></p></noscript>
-          <!-- Calendly inline widget end -->
+          <!-- ArtionJuno Booking begin -->
+          <div id="aj-iframe" class="aj-pc booking-inline"></div>
+          <noscript><p class="contact-note"><a href="${attr(BIZ.booking)}" target="_blank" rel="noopener noreferrer">Κλείστε ραντεβού online →</a></p></noscript>
+          <!-- ArtionJuno Booking end -->
         </div>
       </div>
     </section>
