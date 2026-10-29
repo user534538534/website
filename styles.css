@@ -1316,6 +1316,16 @@ body.cal-open { overflow: hidden; }
   .cal-modal-panel { width: 100%; height: 100%; border-radius: 0; border: 0; }
 }
 
+/* Υπολογιστής: το ημερολόγιο αποδίδεται στο φυσικό του μέγεθος (900×820)
+   και μικραίνει αναλογικά ώστε να χωράει ολόκληρο — χωρίς scroll.
+   Τα width/height του panel και το scale τα ορίζει το main.js. */
+@media (min-width: 621px) {
+  .cal-modal-panel.cal-fit { width: auto; height: auto; }
+  .cal-fit .cal-modal-body { overflow: hidden; height: 100%; }
+  .cal-fit .cal-mount { position: absolute; top: 0; left: 0; height: auto; transform-origin: 0 0; }
+  .cal-fit .cal-mount iframe { width: 900px; height: 820px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cal-modal-backdrop,
   .cal-modal-panel { transition: none; }

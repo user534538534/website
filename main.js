@@ -49,8 +49,7 @@
   // ------------------------------------------------------------------
   // ArtionJuno — ημερολόγιο ραντεβού
   // Κάθε κουμπί με [data-booking] ανοίγει το ημερολόγιο σε popup.
-  // Στη σελίδα επικοινωνίας (όπου υπάρχει inline ημερολόγιο) απλώς κάνει
-  // scroll σε αυτό. Χωρίς JS, το href οδηγεί στο epikoinonia.html#booking.
+  // Ισχύει και στη σελίδα επικοινωνίας. Χωρίς JS, το href οδηγεί στο epikoinonia.html#booking.
   // ------------------------------------------------------------------
   var BOOK_BASE =
     document.body.getAttribute("data-booking") ||
@@ -94,6 +93,7 @@
       '</div>';
     document.body.appendChild(modal);
     modalMount = modal.querySelector(".cal-mount");
+    window.addEventListener("resize", fitModal);
 
     modal.addEventListener("click", function (e) {
       if (e.target.closest("[data-cal-close]")) closeModal();
@@ -103,8 +103,31 @@
     });
   }
 
+  // Φυσικό μέγεθος του ημερολογίου ArtionJuno στον υπολογιστή
+  var CAL_W = 900, CAL_H = 820;
+
+  // Χωράει ολόκληρο το ημερολόγιο στο παράθυρο (μόνο σε οθόνες > 620px)
+  function fitModal() {
+    if (!modal) return;
+    var panel = modal.querySelector(".cal-modal-panel");
+    if (window.innerWidth <= 620) {
+      panel.classList.remove("cal-fit");
+      panel.style.width = panel.style.height = modalMount.style.transform = "";
+      return;
+    }
+    var pad = 32;
+    var s = Math.min(1,
+      (window.innerWidth - pad * 2) / CAL_W,
+      (window.innerHeight - pad * 2) / CAL_H);
+    panel.classList.add("cal-fit");
+    panel.style.width = Math.floor(CAL_W * s) + "px";
+    panel.style.height = Math.floor(CAL_H * s) + "px";
+    modalMount.style.transform = "scale(" + s + ")";
+  }
+
   function openModal() {
     if (!modal) buildModal();
+    fitModal();
     lastFocus = document.activeElement;
     modal.removeAttribute("hidden");
     document.body.classList.add("cal-open");
@@ -136,10 +159,6 @@
     if (!trigger) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    if (inlineWidget) {
-      inlineWidget.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
     openModal();
   });
 
