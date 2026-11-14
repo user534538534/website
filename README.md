@@ -4,14 +4,14 @@
 Χειρουργό Οδοντίατρο — Σίνδος Θεσσαλονίκης. Παλέτα nude (μπεζ / καφέ / ροζ),
 έμπνευση από vpapagiannopoulos.gr & smileatelier.gr.
 
-## Δομή (28 σελίδες)
+## Δομή (27 σελίδες)
 
 ```
 index.html                     Αρχική
 i-giatros.html                 Βιογραφικό γιατρού
 epikoinonia.html               Επικοινωνία + χάρτης
 ypiresies/index.html           Όλες οι υπηρεσίες (hub)
-ypiresies/<υπηρεσία>.html       10 σελίδες υπηρεσιών (μία ανά κατηγορία)
+ypiresies/<υπηρεσία>.html       9 σελίδες υπηρεσιών (μία ανά κατηγορία)
 perioches/index.html           Περιοχές εξυπηρέτησης (hub)
 perioches/<περιοχή>.html        6 τοπικές σελίδες SEO (Σίνδος, Θεσσαλονίκη, κ.λπ.)
 blog/index.html                Blog (hub)
@@ -24,7 +24,7 @@ build/                         Γεννήτρια (data.mjs + build.mjs)
 
 ## SEO που υλοποιήθηκε
 
-- **Πολλαπλές στοχευμένες σελίδες**: 10 υπηρεσίες + 6 τοπικές + 6 άρθρα, με μοναδικά
+- **Πολλαπλές στοχευμένες σελίδες**: 9 υπηρεσίες + 6 τοπικές + 6 άρθρα, με μοναδικά
   keywords, μοναδικό `<title>` & `meta description` ανά σελίδα.
 - **Structured data (JSON-LD)**: Dentist/LocalBusiness (διεύθυνση, ωράριο, geo,
   social), BreadcrumbList παντού, MedicalProcedure στις υπηρεσίες, FAQPage,
