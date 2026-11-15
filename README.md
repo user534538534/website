@@ -78,4 +78,4 @@ node build/build.mjs
 `python3 -m http.server` και επισκεφθείτε `http://localhost:8000`.
 ```
 
-Made by CLINICBRAIN — https://clinicbrain.gr/
+Made by ASTRA — https://astramarketing.gr/
